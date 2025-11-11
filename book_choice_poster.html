@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📚 Book Choice Poster</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      margin: 0;
+      padding: 2rem;
+    }
+    h1 {
+      text-align: center;
+      color: #4b6cb7;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .book {
+      background: white;
+      border-radius: 1rem;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .book h2 {
+      margin-top: 0;
+      color: #ff6b6b;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin: 0.3rem 0;
+      background: #f1f3f5;
+      border-radius: 5px;
+      padding: 0.3rem 0.5rem;
+    }
+    input {
+      width: 80%;
+      padding: 0.4rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-right: 0.3rem;
+    }
+    button {
+      background-color: #4b6cb7;
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #182848;
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 Our Book Choice Poster</h1>
+  <p style="text-align:center">Write your name under the book you want to read (max 3 students per book!)</p>
+
+  <div class="grid" id="bookGrid"></div>
+
+  <script>
+    const books = [
+      'The Very Hungry Caterpillar', 'I’m a Frog!', 'Pigs Make Me Sneeze!', 'The Pigeon Finds a Hot Dog!',
+      'Dinosaurs Before Dark', 'Horrid Henry', 'Owl at Home', 'Danger in the Darkest Hour',
+      'Charlie and the Chocolate Factory', 'Harry Potter and the Philosopher’s Stone', 'Harry Potter and the Sorcerer’s Stone', 'Diary of a Wimpy Kid'
+    ];
+
+    const container = document.getElementById('bookGrid');
+
+    books.forEach(title => {
+      const div = document.createElement('div');
+      div.classList.add('book');
+      div.innerHTML = `
+        <h2>${title}</h2>
+        <ul id="list-${title}"></ul>
+        <input type="text" placeholder="Your name" id="input-${title}">
+        <button onclick="addName('${title}')">Add</button>
+      `;
+      container.appendChild(div);
+    });
+
+    function addName(book) {
+      const input = document.getElementById(`input-${book}`);
+      const list = document.getElementById(`list-${book}`);
+      const name = input.value.trim();
+      if (!name) return;
+      if (list.children.length >= 3) {
+        alert('Sorry, this book already has 3 readers!');
+        input.value = '';
+        return;
+      }
+      const li = document.createElement('li');
+      li.textContent = name;
+      list.appendChild(li);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
